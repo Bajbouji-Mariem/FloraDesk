@@ -1,6 +1,6 @@
 
 import { chercherMeteo,FetchData } from "./api.js";
-
+import {AfficherCard} from "./ui.js"
 
 // meteo par ville
 const btnSearchVille=document.getElementById("btnSearch")
@@ -36,3 +36,6 @@ Quantite.textContent=plants.reduce((total,plant)=>{
 valeur.textContent=plants.reduce((total,plant)=>{
     return total+=(plant.quantity*plant.price)
 },0).toLocaleString("fr-FR")+"DH"
+
+//afficher les plantes dans grid 
+AfficherCard(plants)

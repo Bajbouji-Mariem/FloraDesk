@@ -1,0 +1,24 @@
+export function AfficherCard(plants){
+
+    let gird=document.querySelector(".gridPlants");
+    gird.innerHTML=plants.map(plant=>{
+        const {image,id,name,category,quantity,price}=plant
+        
+        return `<div class="card flex items-start flex-col p-1 relative shadow-sm border border-gray-400/30 rounded-lg text-sm   h-70" data-id=${id} >
+           <span class="${quantity<=5?'bg-red-300/80 flex p-2  justify-center items-center gap-[5px]  w-[45%] rounded-xl absolute font-semibold text-xs top-1 right-1':''}">${quantity<=5?'stock critique <img src="images/attention.svg" class="w-4"/>':''}</span>
+           <img src=${image} class="w-full h-35 object-fit rounded-t"/>
+          <table>
+           <h2 class="text-lg font-semibold mt-2 p-[3px] ">${name}</h2>
+           <p class="text-gray-500 p-[3px]" >${category}</p>
+           <div class="flex w-full justify-between p-[3px]"><p class="${quantity<=5?'text-red-600 ':''} font-bold">Qté : ${quantity}</p><p>${price}DH</p></div>
+           <div class="p-[3px] flex justify-center gap-2 w-full">
+           <button class="w-[50%] border p-1 rounded flex justify-center items-center gap-2 border-green-700 text-green-700"><i class="fa-solid fa-pen "></i>Modifier </button>
+           <button class="w-[50%] border p-1 rounded flex justify-center items-center gap-2 border-red-700 text-red-700"><i class="fa-solid fa-trash"></i>Supprimer</button>
+           </div>
+          </table>
+
+        </div>`
+         
+    }).join("")
+
+}
