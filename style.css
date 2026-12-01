@@ -1,2 +1,29 @@
-
-
+.error
+{
+    color: rgb(194, 9, 9);  
+    background-color: rgba(218, 10, 10, 0.313);
+}
+.valid
+{
+    color: rgb(5, 105, 5);
+    background-color: rgba(0, 128, 0, 0.26);
+}
+.card:hover
+{
+  padding: 2px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
+}
+@keyframes opacity {
+    from{
+      opacity: 1;
+    }
+    to
+    {
+      opacity: 0;
+    }
+    
+}
+.active
+{
+    animation: opacity 1s ease 3s ;
+}

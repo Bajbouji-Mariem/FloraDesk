@@ -3,7 +3,7 @@
 export function validation(plant)
 {
      const error={}
-     let regexName= /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,39}$/
+     let regexName= /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' -]{1,39}$/
      if(!plant.name)
      {
         error.name="« remplir le nom »"

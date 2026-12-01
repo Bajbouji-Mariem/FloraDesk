@@ -1,7 +1,13 @@
 export async function FetchData()
 {
-    
-    try{
+    let plants=JSON.parse(localStorage.getItem("plants"))
+    if(plants!==null)
+    {
+        return plants
+    }
+    else
+    {
+         try{
           
         const response= await fetch("./data/plants.json")
             if(!response.ok) throw new Error(`HTTP ${response.status}`)
@@ -16,8 +22,15 @@ export async function FetchData()
     {
         console.log("fetch terminer")
     }
-}
 
+    }
+    
+   
+}
+export function sauvegarder(plants)
+{
+  localStorage.setItem("plants",JSON.stringify(plants))
+}
 
 export async function  chercherMeteo(pay)
 {

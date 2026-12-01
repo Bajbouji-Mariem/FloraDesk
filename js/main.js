@@ -1,5 +1,5 @@
 
-import { chercherMeteo,FetchData } from "./api.js";
+import { chercherMeteo,FetchData, sauvegarder } from "./api.js";
 import {AfficherCard} from "./ui.js"
 import {Ajouter} from "./crud.js"
 // meteo par ville
@@ -23,6 +23,9 @@ btnSearchVille.addEventListener("click",async ()=>{
 
 // afficher les donnes
 const plants=await FetchData()
+sauvegarder(plants)
+let LastId=plants.length
+localStorage.setItem("lastId",JSON.stringify(LastId))
 console.log(plants)
 
 //DashBoard
