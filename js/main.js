@@ -39,3 +39,42 @@ valeur.textContent=plants.reduce((total,plant)=>{
 
 //afficher les plantes dans grid 
 AfficherCard(plants)
+
+//remplir les select 
+let CategoryAjouter=document.getElementById("categorie");
+let ExpositionAjouter=document.getElementById("exposition")
+RemplirCategory(CategoryAjouter)
+RemplirExposition(ExpositionAjouter)
+function RemplirCategory(select)
+{
+    let categorie=new Set()
+    plants.forEach(plant => {
+        if(plant.category)
+        {
+            categorie.add(plant.category)
+        }
+    });
+    categorie.forEach(cat=>{
+        let option=document.createElement("option")
+        option.value=cat
+        option.textContent=cat
+        select.append(option)
+    })
+
+}
+function RemplirExposition(select)
+{
+    let exposition=new Set()
+    plants.forEach(plant => {
+        if(plant.exposition)
+        {
+            exposition.add(plant.exposition)
+        }
+    });
+    exposition.forEach(exp=>{
+        let option=document.createElement("option")
+        option.value=exp
+        option.textContent=exp
+        select.append(option)
+    })
+}

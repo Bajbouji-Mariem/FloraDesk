@@ -5,7 +5,7 @@ export function AfficherCard(plants){
         const {image,id,name,category,quantity,price}=plant
         
         return `<div class="card flex items-start flex-col p-1 relative shadow-sm border border-gray-400/30 rounded-lg text-sm   h-70" data-id=${id} >
-           <span class="${quantity<=5?'bg-red-300/80 flex p-2  justify-center items-center gap-[5px]  w-[45%] rounded-xl absolute font-semibold text-xs top-1 right-1':''}">${quantity<=5?'stock critique <img src="images/attention.svg" class="w-4"/>':''}</span>
+           <span class="${quantity<=5?'bg-red-300/80 flex p-2  justify-center items-center gap-[2px]  w-[55%] rounded-xl absolute font-semibold text-xs top-1 right-1':''}">${quantity<=5?'<span>stock critique </span><img src="images/attention.svg" class="w-4"/>':''}</span>
            <img src=${image} class="w-full h-35 object-fit rounded-t"/>
           <table>
            <h2 class="text-lg font-semibold mt-2 p-[3px] ">${name}</h2>
