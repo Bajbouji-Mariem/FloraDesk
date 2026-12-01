@@ -27,3 +27,11 @@
 {
     animation: opacity 1s ease 3s ;
 }
+.pagination > button
+{ 
+   border :1px solid green;
+   border-radius: 5px;
+   color: green;
+   width: 30px;
+   height: 30px
+}

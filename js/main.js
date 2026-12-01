@@ -1,6 +1,6 @@
 
 import { chercherMeteo,FetchData, sauvegarder } from "./api.js";
-import {AfficherCard} from "./ui.js"
+import { pagination } from "./pagination.js";
 import {Ajouter} from "./crud.js"
 // meteo par ville
 const btnSearchVille=document.getElementById("btnSearch")
@@ -41,7 +41,7 @@ valeur.textContent=plants.reduce((total,plant)=>{
 },0).toLocaleString("fr-FR")+"DH"
 
 //afficher les plantes dans grid 
-AfficherCard(plants)
+pagination(plants,3,6)
 
 //remplir les select 
 let CategoryAjouter=document.getElementById("categorie");
