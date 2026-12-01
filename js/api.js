@@ -1,5 +1,6 @@
 export async function FetchData()
 {
+    
     try{
           
         const response= await fetch("./data/plants.json")
