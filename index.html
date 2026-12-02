@@ -124,7 +124,23 @@
 </section>       
 <section  class="grid grid-cols-[60%_40%]  w-full h-auto ">
   <section>
-     <section class="w-full ">
+     <section class="w-full">
+          <section class=" mb-3 flex justify-center  gap-14 ">
+               <div class="w-[50%] relative">
+                <i class="fa-solid fa-search absolute top-2 left-2"></i>
+                <input type="text" class="search border p-1 rounded-lg pl-8 w-[100%] border-gray-400/50  text-sm" placeholder="  Rechercher une Plante..." >
+               </div>
+            <div >
+                 <select name="catégorieFlt" id="catégorieFlt" class="border border-gray-400/50 rounded-lg p-1 text-gray-700  text-xs">
+                <option value="">choiser une categorie</option>
+               </select>
+               <select name="tri" id="tri"  class="border rounded-lg p-1 text-gray-700  border-gray-400/50 text-xs">
+                
+                <option value="croissant">Tri par:Nom(A-Z)</option>
+                <option value="décroissant">Tri par:Nom(Z-A)</option>
+               </select>
+            </div>
+        </section>
       
         <section class="gridPlants grid grid-cols-3 gap-5 ">
 

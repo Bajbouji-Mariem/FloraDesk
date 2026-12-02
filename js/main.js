@@ -2,6 +2,7 @@
 import { chercherMeteo,FetchData, sauvegarder } from "./api.js";
 import { pagination } from "./pagination.js";
 import {Ajouter} from "./crud.js"
+import { RechercherFilter } from "./Recherche.js";
 // meteo par ville
 const btnSearchVille=document.getElementById("btnSearch")
 btnSearchVille.addEventListener("click",async ()=>{
@@ -41,14 +42,14 @@ valeur.textContent=plants.reduce((total,plant)=>{
 },0).toLocaleString("fr-FR")+"DH"
 
 //afficher les plantes dans grid 
-pagination(plants,3,6)
+pagination(plants,1,6)
 
 //remplir les select 
 let CategoryAjouter=document.getElementById("categorie");
 let ExpositionAjouter=document.getElementById("exposition")
-// let categorieTri=document.getElementById("catégorieFlt")
+let categorieTri=document.getElementById("catégorieFlt")
 RemplirCategory(CategoryAjouter)
-// RemplirCategory(categorieTri)
+RemplirCategory(categorieTri)
 RemplirExposition(ExpositionAjouter)
 function RemplirCategory(select)
 {
@@ -88,3 +89,6 @@ formAjouter.addEventListener("submit",(e)=>{
      e.preventDefault()
      Ajouter(formAjouter,plants)
 })
+
+//Rechercher et filter 
+RechercherFilter(plants)
