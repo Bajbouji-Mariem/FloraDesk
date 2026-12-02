@@ -27,7 +27,7 @@ const plants=await FetchData()
 sauvegarder(plants)
 let LastId=plants.length
 localStorage.setItem("lastId",JSON.stringify(LastId))
-console.log(plants)
+// console.log(plants)
 
 //DashBoard
 let refTotal=document.querySelector(".totalRef")
@@ -91,4 +91,5 @@ formAjouter.addEventListener("submit",(e)=>{
 })
 
 //Rechercher et filter 
+
 RechercherFilter(plants)

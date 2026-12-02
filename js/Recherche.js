@@ -11,43 +11,45 @@ export function RechercherFilter(plants)
     let category=document.getElementById("catégorieFlt").value.toLowerCase().trim()
     let sort=document.getElementById("tri").value.toLowerCase().trim()
     //search 
-    
-    // let category=categorie.valeue.trim()
-    // let filter=tri.value.trim()
+    let result=[]
     if(Recherch!=="")
     {
-       let SearchRes=plants
-       .filter(plant=>plant.name.toLowerCase().trim()===Recherch || plant.scientificName.toLowerCase().trim()===Recherch)
-       if(SearchRes)
-       {
-        // pagination(SearchRes,1,6)
-       }
+        result=plants
+       .filter(plant=>plant.name.toLowerCase().includes(Recherch) || plant.scientificName.toLowerCase().includes(Recherch))
+      
     }
-    if(category !=="")
+    if(category !== "")
     {
-       let CategoryRes=plants
-       .filter(plant=>plant.category.toLowerCase().trim()===category)
-       if(CategoryRes)
-       {
-        console.log(CategoryRes)
-       }
+       result=result
+       .filter(plant=>plant.category.toLowerCase()===category)
     }
     if(sort!=="")
     {
-        let TriRes;
         if(sort==="croissant")
         {
-               TriRes=[...plants].sort((a,b)=>a.name.localeCompare(b.name))
-              AfficherCard(TriRes)
+               result=[...result].sort((a,b)=>a.name.localeCompare(b.name))
+               
         }
         else if(sort==="décroissant")
         {
-              TriRes=[...plants].sort((a,b)=>b.name.localeCompare(a.name))
-              AfficherCard(TriRes)
+              result=[...result].sort((a,b)=>b.name.localeCompare(a.name))
+              
         }
        
     }
+    if(result.length>0)
+    {
+        
+        pagination(result,1,6)
+    }
+     else
+     {
+        pagination(plants,1,6)
+     }
+
+    
    
+     
 
 }
 search.addEventListener("input",()=>{

@@ -3,15 +3,15 @@ import {AfficherCard} from "./ui.js"
 
 export function pagination(array,nbrPage,nbrItem)
 { 
+    console.trace("Pagination called!");
     let startIndex=(nbrPage-1)*nbrItem
     let endIndex=nbrPage*nbrItem
     let totalPages=Math.ceil(array.length/nbrItem)
-    console.log(totalPages)
+    // console.log(totalPages)
     let newArray=array.slice(startIndex,endIndex)
     AfficherCard(newArray)
 
     //creer les buttons
-    // <button class="">1</button>
     let paginationGrid=document.querySelector(".pagination")
     //vider le grid 
     paginationGrid.textContent=""
