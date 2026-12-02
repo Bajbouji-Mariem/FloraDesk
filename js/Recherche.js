@@ -1,20 +1,17 @@
 import { FetchData} from "./api.js";
 import {AfficherCard} from "./ui.js"
 import {pagination} from "./pagination.js"
-const plants=await FetchData()
-let search=document.querySelector(".search")
-let categorie=document.getElementById("catégorieFlt")
-let tri=document.getElementById("tri")
+
 export function RechercherFilter(plants)
 {
     let Recherch=document.querySelector(".search").value.toLowerCase().trim()
     let category=document.getElementById("catégorieFlt").value.toLowerCase().trim()
     let sort=document.getElementById("tri").value.toLowerCase().trim()
     //search 
-    let result=[]
+    let result=[...plants]
     if(Recherch!=="")
     {
-        result=plants
+        result=result
        .filter(plant=>plant.name.toLowerCase().includes(Recherch) || plant.scientificName.toLowerCase().includes(Recherch))
       
     }
@@ -37,30 +34,16 @@ export function RechercherFilter(plants)
         }
        
     }
-    if(result.length>0)
+    if(result.length==0)
     {
+         document.querySelector(".messageRecherch").textContent="« Aucune Plante Correspendant... »" 
         
-        pagination(result,1,6)
+        
     }
-     else
-     {
-        pagination(plants,1,6)
-     }
-
-    
-   
-     
-
+    else 
+    {
+       document.querySelector(".messageRecherch").textContent=""
+         
+    }
+    pagination(result,1,6)
 }
-search.addEventListener("input",()=>{
-    
-    RechercherFilter(plants)
-})
-categorie.addEventListener("change",()=>{
-    
-    RechercherFilter(plants)
-})
-tri.addEventListener("change",()=>{
-    
-    RechercherFilter(plants)
-})

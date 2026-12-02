@@ -91,5 +91,18 @@ formAjouter.addEventListener("submit",(e)=>{
 })
 
 //Rechercher et filter 
-
-RechercherFilter(plants)
+let search=document.querySelector(".search")
+let categorie=document.getElementById("catégorieFlt")
+let tri=document.getElementById("tri")
+search.addEventListener("input",()=>{
+    
+    RechercherFilter(plants)
+})
+categorie.addEventListener("change",()=>{
+    
+    RechercherFilter(plants)
+})
+tri.addEventListener("change",()=>{
+    
+    RechercherFilter(plants)
+})
