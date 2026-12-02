@@ -8,8 +8,8 @@ export function AfficherCard(plants){
            <span class="${quantity<=5?'bg-red-300/80 flex p-2  justify-center items-center gap-[2px]  w-[55%] rounded-xl absolute font-semibold text-xs top-1 right-1':''}">${quantity<=5?'<span>stock critique </span><img src="images/attention.svg" class="w-4"/>':''}</span>
            <img src=${image} class="w-full h-35 object-fit rounded-t"/>
         
-           <h2 class="text-lg font-semibold mt-2 p-[3px] ">${name}</h2>
-           <p class="text-gray-500 p-[3px]" >${category}</p>
+           <h2 class="text-md font-semibold mt-2 p-[3px] ">${name}</h2>
+           <p class="text-gray-500 p-[3px] text-xs" >${category}</p>
            <div class="flex w-full justify-between p-[3px]"><p class="${quantity<=5?'text-red-600 ':''} font-bold">Qté : ${quantity}</p><p>${price}DH</p></div>
            <div class="p-[3px] flex justify-center gap-2 w-full">
            <button class="w-[50%] border p-1 rounded flex justify-center items-center gap-2 cursor-pointer border-green-700 text-green-700 bg-green-200/30 hover:bg-green-200"><i class="fa-solid fa-pen "></i>Modifier </button>

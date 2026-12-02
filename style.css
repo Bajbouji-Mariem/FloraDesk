@@ -27,11 +27,19 @@
 {
     animation: opacity 1s ease 3s ;
 }
-.pagination > button
-{ 
-   border :1px solid green;
-   border-radius: 5px;
-   color: green;
-   width: 30px;
-   height: 30px
+.pagination button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #D1D5DB;
+    border-radius: 12px;
+    background: white;
+    color: #374151;
+    font-weight: 500;
 }
+.pagination button:hover:not(:disabled) {
+    background: #F0FDF4;
+    border-color: #15803D;
+    color: #15803D;
+   
+}
+.pagination button:disabled{opacity: 0.5;}

@@ -46,7 +46,9 @@ pagination(plants,3,6)
 //remplir les select 
 let CategoryAjouter=document.getElementById("categorie");
 let ExpositionAjouter=document.getElementById("exposition")
+// let categorieTri=document.getElementById("catégorieFlt")
 RemplirCategory(CategoryAjouter)
+// RemplirCategory(categorieTri)
 RemplirExposition(ExpositionAjouter)
 function RemplirCategory(select)
 {
