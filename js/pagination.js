@@ -3,7 +3,7 @@ import {AfficherCard} from "./ui.js"
 
 export function pagination(array,nbrPage,nbrItem)
 { 
-    console.trace("Pagination called!");
+    // console.trace("Pagination called!");
     let startIndex=(nbrPage-1)*nbrItem
     let endIndex=nbrPage*nbrItem
     let totalPages=Math.ceil(array.length/nbrItem)

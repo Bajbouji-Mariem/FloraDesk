@@ -14,7 +14,7 @@ export function AfficherCard(plants){
            <div class="flex w-full justify-between p-[3px]"><p class="${quantity<=5?'text-red-600 ':''} font-bold">Qté : ${quantity}</p><p>${price}DH</p></div>
            <div class="p-[3px] flex justify-center gap-2 w-full">
            <button class="w-[50%] border p-1 rounded flex justify-center items-center gap-2 cursor-pointer border-green-700 text-green-700 bg-green-200/30 hover:bg-green-200"><i class="fa-solid fa-pen "></i>Modifier </button>
-           <button class="w-[50%] border p-1 rounded flex justify-center items-center gap-2 cursor-pointer border-red-700 text-red-700 bg-red-100/30 hover:bg-red-200"><i class="fa-solid fa-trash"></i>Supprimer</button>
+           <button data-id=${id}  class="Remove w-[50%] border p-1 rounded flex justify-center items-center gap-2 cursor-pointer border-red-700 text-red-700 bg-red-100/30 hover:bg-red-200"><i class="fa-solid fa-trash"></i>Supprimer</button>
            </div>
         
 
