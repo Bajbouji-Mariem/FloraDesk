@@ -9,6 +9,7 @@ export function RechercherFilter(plants)
     let sort=document.getElementById("tri").value.toLowerCase().trim()
     //search 
     let result=[...plants]
+
     if(Recherch!=="")
     {
         result=result
@@ -22,39 +23,17 @@ export function RechercherFilter(plants)
     }
     if(sort!=="")
     {
-       
-        if(sort==="croissant")
-        {
-               result=[...result].sort((a,b)=>a.name.localeCompare(b.name))
-               
-        }
-        else if(sort==="décroissant")
-        {
-              result=[...result].sort((a,b)=>b.name.localeCompare(a.name))
-              
-        }
-        if(sort==="croissantp")
-        {
-               console.log("Sort By Price 1")
-               result=[...result].sort((a,b)=>a.price-b.price)
-               console.log(result[0].price)
-        }
-        else if(sort==="décroissantp")
-        {
-               console.log("Sort By Price 1")
-               result=[...result].sort((a,b)=>b.price-a.price)
-               console.log(result[0].price)
-        }
-        else if(sort==="croissantq")
-        {
-               result=[...result].sort((a,b)=>a.quantity-b.quantity)
-               
-        }
-        else if(sort==="décroissantq")
-        {
-              result=[...result].sort((a,b)=>b.quantity-a.quantity)
-              
-        }
+       switch(sort)
+       {
+        case "croissant"    : result=[...result].sort((a,b)=>a.name.localeCompare(b.name));break;
+        case "décroissant"  : result=[...result].sort((a,b)=>b.name.localeCompare(a.name));break;
+        case "croissantp"   :  result=[...result].sort((a,b)=>a.price-b.price);break;
+        case "décroissantp" :  result=[...result].sort((a,b)=>b.price-a.price);break;
+        case "croissantq"   :  result=[...result].sort((a,b)=>a.quantity-b.quantity);break;
+        case "décroissantq" :  result=[...result].sort((a,b)=>b.quantity-a.quantity);break;
+        default             : result=result
+       }
+        
        
     }
     if(result.length==0)
