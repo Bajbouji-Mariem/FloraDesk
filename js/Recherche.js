@@ -22,6 +22,7 @@ export function RechercherFilter(plants)
     }
     if(sort!=="")
     {
+       
         if(sort==="croissant")
         {
                result=[...result].sort((a,b)=>a.name.localeCompare(b.name))
@@ -32,18 +33,42 @@ export function RechercherFilter(plants)
               result=[...result].sort((a,b)=>b.name.localeCompare(a.name))
               
         }
+        if(sort==="croissantp")
+        {
+               console.log("Sort By Price 1")
+               result=[...result].sort((a,b)=>a.price-b.price)
+               console.log(result[0].price)
+        }
+        else if(sort==="décroissantp")
+        {
+               console.log("Sort By Price 1")
+               result=[...result].sort((a,b)=>b.price-a.price)
+               console.log(result[0].price)
+        }
+        else if(sort==="croissantq")
+        {
+               result=[...result].sort((a,b)=>a.quantity-b.quantity)
+               
+        }
+        else if(sort==="décroissantq")
+        {
+              result=[...result].sort((a,b)=>b.quantity-a.quantity)
+              
+        }
        
     }
     if(result.length==0)
     {
          document.querySelector(".messageRecherch").textContent="« Aucune Plante Correspendant... »" 
-        
+         
         
     }
     else 
     {
        document.querySelector(".messageRecherch").textContent=""
+       
          
     }
     pagination(result,1,6)
-}
+    console.log("sort value :",sort)
+} 
