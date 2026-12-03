@@ -193,7 +193,7 @@ export function ModifierPlante(form,id,plants)
       console.log("function Called")
       console.log(id)
       let formData= new FormData(form)
-          
+      let message=document.querySelector(".MessageValidationModifier")
           let plant={
             id:id ,
             name: formData.get("nomModifier").trim(),
@@ -216,13 +216,15 @@ export function ModifierPlante(form,id,plants)
             sauvegarder(plants)
             AfficherCard(plants)
             ActualiserStatistiques(plants)
+            message.textContent="plante bien Modifier"
+            message.classList.add("valid")
+            message.classList.remove("hidden")
+            setTimeout(function(){
+                message.classList.add("hidden")
+            },3000)
 
           
-            // sauvegarder(plants)
-            // AfficherCard(plants)
-            // ActualiserStatistiques(plants)
-            // pagination(plants,1,10)
-        
+         
    
    
 }

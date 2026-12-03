@@ -6,14 +6,19 @@ import { RechercherFilter } from "./Recherche.js";
 import { AfficherCard } from "./ui.js";
 
 // meteo par ville
+    let pay=document.getElementById("pay");
+    let temp=document.getElementById("temp")
+    let vent=document.getElementById("vent")
+    let LastVille=JSON.parse(localStorage.getItem("LastVille"))
+       pay.textContent=LastVille.ville
+        temp.textContent=LastVille.temperature
+        vent.textContent=LastVille.vent
+        Précipitations.textContent=LastVille.precipitation
 const btnSearchVille=document.getElementById("btnSearch")
 btnSearchVille.addEventListener("click",async ()=>{
     let ville=document.getElementById("paysSearch").value.toLowerCase().trim();  
     let result= await chercherMeteo(ville)
-    console.log(result)
-    let pay=document.getElementById("pay");
-    let temp=document.getElementById("temp")
-    let vent=document.getElementById("vent")
+    localStorage.setItem("LastVille",JSON.stringify(result) || [])
     let Précipitations=document.getElementById("Précipitations")
     if(result && result!=="")
     {
@@ -40,7 +45,7 @@ ActualiserStatistiques(plants)
 //afficher les plantes dans grid 
 pagination(plants,1,10)
 
-
+// Ajouter une plante
 let formAjouter=document.querySelector(".FormAjouter")
 formAjouter.addEventListener("submit",(e)=>{
      e.preventDefault()
