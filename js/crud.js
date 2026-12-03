@@ -15,8 +15,8 @@ export function Ajouter(form,plants)
         category: formData.get("categorie").trim(),
         exposition: formData.get("exposition").trim(),
         watering: formData.get("watering").trim(),
-        quantity: formData.get("quantite").trim(),
-        price:formData.get("prix").trim(),
+        quantity: Number(formData.get("quantite").trim()),
+        price:Number(formData.get("prix").trim()),
         image:formData.get("image").trim()
     
     }
@@ -39,14 +39,13 @@ export function Ajouter(form,plants)
         } 
         else
         {
-              console.log("plant Ajouter :",plant)
               lastId++
               localStorage.setItem("lastId",JSON.stringify(lastId))
               plants.push(plant)
               sauvegarder(plants)
               AfficherCard(plants)
               ActualiserStatistiques(plants)
-              pagination(plants,1,6)
+              pagination(plants,1,10)
               messageError.textContent="plante bien Ajouter"
               messageError.classList.remove("error")
               messageError.classList.add("valid")
@@ -82,13 +81,36 @@ function afficherError(error)
     
 
 }
+function afficherErrorEdit(error)
+{
+    
+    let name=document.querySelector(".nomErrorModifier")
+    let scientificName=document.querySelector(".scientificNameErrorModifier")
+    let category=document.querySelector(".categorieErrorModifier")
+    let exposition=document.querySelector(".expositionErrorModifier")
+    let watering=document.querySelector(".wateringErrorModifier")
+    let quantity=document.querySelector(".quantiteErrorModifier")
+    let price=document.querySelector(".prixErrorModifier")
+    let image=document.querySelector(".imageErrorModifier")
+    name.textContent=error.name
+    scientificName.textContent=error.scientificName
+    category.textContent=error.category
+    exposition.textContent=error.exposition
+    watering.textContent=error.watering
+    quantity.textContent=error.quantity
+    image.textContent=error.image
+    price.textContent=error.price
+    
 
+}
 //dash board
 export function ActualiserStatistiques(plants)
 {
     let CategoryAjouter=document.getElementById("categorie");
     let ExpositionAjouter=document.getElementById("exposition")
-    let categorieTri=document.getElementById("catégorieFlt")
+    let CategoryModifier=document.getElementById("categorieModifier")
+    let ExpositionModifier=document.getElementById("expositionModifier")
+    
     let categorie=new Set()
     plants.forEach(plant => {
         if(plant.category)
@@ -102,7 +124,12 @@ export function ActualiserStatistiques(plants)
         option.textContent=cat
         CategoryAjouter.append(option)
     })
-
+     categorie.forEach(cat=>{
+        let option=document.createElement("option")
+        option.value=cat
+        option.textContent=cat
+        CategoryModifier.append(option)
+    })
      let exposition=new Set()
     plants.forEach(plant => {
         if(plant.exposition)
@@ -116,6 +143,12 @@ export function ActualiserStatistiques(plants)
         option.textContent=exp
         ExpositionAjouter.append(option)
     })
+    exposition.forEach(exp=>{
+        let option=document.createElement("option")
+        option.value=exp
+        option.textContent=exp
+        ExpositionModifier.append(option)
+    })
 
 
     //DashBoard
@@ -124,7 +157,7 @@ export function ActualiserStatistiques(plants)
     let valeur=document.querySelector(".valeurFn")
     refTotal.textContent=plants.length
     Quantite.textContent=plants.reduce((total,plant)=>{
-        return total+=plant.quantity
+        return total+=Number(plant.quantity)
     },0).toLocaleString("fr-FR")
     valeur.textContent=plants.reduce((total,plant)=>{
         return total+=(plant.quantity*plant.price)
@@ -150,7 +183,46 @@ export function SupprimerPlante(plants)
             sauvegarder(plants)
             AfficherCard(plants)
             ActualiserStatistiques(plants)
-            pagination(plants,1,6)
+            pagination(plants,1,10)
         }
     })
+}
+// modification
+export function ModifierPlante(form,id,plants)
+{
+      console.log("function Called")
+      console.log(id)
+      let formData= new FormData(form)
+          
+          let plant={
+            id:id ,
+            name: formData.get("nomModifier").trim(),
+            scientificName:formData.get("scientificNameModifier").trim(),
+            category: formData.get("categorieModifier").trim(),
+            exposition: formData.get("expositionModifier").trim(),
+            watering: formData.get("wateringModifier").trim(),
+            quantity: Number(formData.get("quantiteModifier").trim()),
+            price:Number(formData.get("prixModifier").trim()),
+            image:formData.get("imageModifier").trim()
+    
+           }
+           console.log(plant)
+           let error=validation(plant)
+           afficherErrorEdit(error)
+           console.log(Object.keys(error).length)
+           if(Object.keys(error).length>0) return
+            let index=plants.findIndex(plante=>plante.id==id)
+            plants[index]=plant
+            sauvegarder(plants)
+            AfficherCard(plants)
+            ActualiserStatistiques(plants)
+
+          
+            // sauvegarder(plants)
+            // AfficherCard(plants)
+            // ActualiserStatistiques(plants)
+            // pagination(plants,1,10)
+        
+   
+   
 }

@@ -29,7 +29,7 @@ export function validation(plant)
          error.watering="« choisez l'arrosage »"
      }  
      let regexQuantity=/^\d+$/
-     if(!regexQuantity.test(plant.quantity) || plant.quantity===0)
+     if(!regexQuantity.test(Number(plant.quantity)) || Number(plant.quantity)===0)
      {
         error.quantity="« Enter la quantite »"
      }
@@ -38,7 +38,7 @@ export function validation(plant)
      {
         error.price="« Enter le prix »"
      }
-     let regexImage=/^https?:\/\/\S+\.(jpe?g|png|webp|gif|svg)$/i
+     let regexImage= /^https?:\/\/.+/i
       if(!regexImage.test(plant.image))
      {
          error.image="« Enter un lien pour l'image »"

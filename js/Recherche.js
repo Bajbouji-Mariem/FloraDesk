@@ -45,5 +45,5 @@ export function RechercherFilter(plants)
        document.querySelector(".messageRecherch").textContent=""
          
     }
-    pagination(result,1,6)
+    pagination(result,1,10)
 }

@@ -1,7 +1,7 @@
 
 import { chercherMeteo,FetchData, sauvegarder } from "./api.js";
 import { pagination } from "./pagination.js";
-import { Ajouter,SupprimerPlante,ActualiserStatistiques } from "./crud.js"
+import { Ajouter,SupprimerPlante,ActualiserStatistiques,ModifierPlante } from "./crud.js"
 import { RechercherFilter } from "./Recherche.js";
 import { AfficherCard } from "./ui.js";
 
@@ -30,6 +30,7 @@ sauvegarder(plants)
 let LastId=plants.length
 localStorage.setItem("lastId",JSON.stringify(LastId))
 
+
 //afficer kpi
 ActualiserStatistiques(plants)
 
@@ -37,7 +38,7 @@ ActualiserStatistiques(plants)
 
 
 //afficher les plantes dans grid 
-pagination(plants,1,6)
+pagination(plants,1,10)
 
 
 let formAjouter=document.querySelector(".FormAjouter")
@@ -66,3 +67,40 @@ tri.addEventListener("change",()=>{
 
 ///supprimer une plante
 SupprimerPlante(plants)
+
+//modification
+let editId;
+let grid = document.querySelector(".gridPlants");
+    grid.addEventListener("click",(e)=>{
+        let btn=e.target.closest(".Edit")
+        
+        if(!btn)return
+          let modal=document.querySelector(".modal")
+          let modalEdit=document.querySelector(".modalModifier")
+          let modalAjouter=document.querySelector(".ModalAjouter")
+          modalAjouter.classList.add('hidden')
+          modal.classList.remove('hidden')
+          modalEdit.classList.remove('hidden')
+          let id=btn.dataset.id
+          editId=id
+          let plant = plants.find((p) => p.id == id);
+            // afficher les infos dans la formule modifier 
+            document.getElementById("nomModifier").value=plant.name
+            document.getElementById("scientificNameModifier").value=plant.scientificName
+            document.getElementById("categorieModifier").value=plant.category
+            document.getElementById("expositionModifier").value=plant.exposition
+            document.getElementById("wateringModifier").value=plant.watering
+            document.getElementById("quantiteModifier").value=plant.quantity
+            document.getElementById("prixModifier").value=plant.price
+            document.getElementById("imageModifier").value=plant.image
+           
+        })
+
+ // modifier une plante 
+    let formModifier =document.querySelector('.FormModifier')
+    formModifier.addEventListener("submit",(e)=>{
+    e.preventDefault()
+    ModifierPlante(formModifier,editId,plants)
+    
+    })
+        
