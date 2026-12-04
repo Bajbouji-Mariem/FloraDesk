@@ -8,7 +8,7 @@ export function AfficherCard(plants){
            <span class="${quantity<=5?'bg-red-300/80 flex p-2  justify-center items-center gap-[2px]  w-[55%] rounded-xl absolute font-semibold text-xs top-1 right-1':''}">${quantity<=5?'<span>stock critique </span><img src="images/attention.svg" class="w-4"/>':''}</span>
            <img src=${image} class="w-full h-35 object-fit rounded-t"/>
         
-           <div class="p-3 w-full md:p-0 relative">
+           <div class="p-2 w-full  relative">
             <h2 class="text-lg md:text-md font-semibold md:mt-2 md:p-[3px] ">${name}</h2>
            <h2 class="md:text-xs p-[3px] ">${scientificName}</h2>
            <p class="text-gray-500 p-[3px] text-xs" >${category}</p>

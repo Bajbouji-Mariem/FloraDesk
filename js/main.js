@@ -6,12 +6,14 @@ import { RechercherFilter } from "./Recherche.js";
 
 // meteo par ville
 
-    let pay=document.getElementById("pay");
-    let temp=document.getElementById("temp")
-    let vent=document.getElementById("vent")
-    let test=localStorage.getItem("LastVille")
-    let messageConseil=document.querySelector(".messageConseil")
-
+    const pay=document.getElementById("pay");
+    const temp=document.getElementById("temp")
+    const vent=document.getElementById("vent")
+    const date=document.getElementById("date")
+    const test=localStorage.getItem("LastVille")
+    const messageConseil=document.querySelector(".messageConseil")
+  
+    
     
     let LastVille={}
     if(test===null)
@@ -24,6 +26,7 @@ import { RechercherFilter } from "./Recherche.js";
         pay.textContent=LastVille.ville
         temp.textContent=LastVille.temperature
         vent.textContent=LastVille.vent
+        date.textContent=new Date().toISOString().split("T")[0]
         Précipitations.textContent=LastVille.precipitation
         messageConseil.textContent=Watering(result)
         
@@ -35,13 +38,14 @@ import { RechercherFilter } from "./Recherche.js";
         pay.textContent=LastVille.ville
         temp.textContent=LastVille.temperature
         vent.textContent=LastVille.vent
+        date.textContent=new Date().toISOString().split("T")[0]
         Précipitations.textContent=LastVille.precipitation
 
         messageConseil.textContent=Watering(LastVille)
         
     }
    
-    
+   
 function Watering(data)
 {
     let conseil=""
@@ -69,7 +73,10 @@ const btnSearchVille=document.getElementById("btnSearch")
 btnSearchVille.addEventListener("click",async ()=>{
    
         let ville=document.getElementById("paysSearch").value.toLowerCase().trim(); 
+
          let message=document.querySelector(".messageMeteo") 
+        
+       
         if(ville==="")
         {
             message.textContent="«Entrer une ville»"
@@ -80,7 +87,7 @@ btnSearchVille.addEventListener("click",async ()=>{
           
 
            let result= await chercherMeteo(ville)
-        
+             console.log(result)
             let Précipitations=document.getElementById("Précipitations")
             if(result && result!=="")
             {
