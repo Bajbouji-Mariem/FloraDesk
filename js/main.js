@@ -3,7 +3,6 @@ import { chercherMeteo,FetchData, sauvegarder } from "./api.js";
 import { pagination } from "./pagination.js";
 import { Ajouter,SupprimerPlante,ActualiserStatistiques,ModifierPlante } from "./crud.js"
 import { RechercherFilter } from "./Recherche.js";
-import { AfficherCard } from "./ui.js";
 
 // meteo par ville
 
@@ -11,6 +10,8 @@ import { AfficherCard } from "./ui.js";
     let temp=document.getElementById("temp")
     let vent=document.getElementById("vent")
     let test=localStorage.getItem("LastVille")
+    let messageConseil=document.querySelector(".messageConseil")
+
     
     let LastVille={}
     if(test===null)
@@ -24,19 +25,43 @@ import { AfficherCard } from "./ui.js";
         temp.textContent=LastVille.temperature
         vent.textContent=LastVille.vent
         Précipitations.textContent=LastVille.precipitation
+        messageConseil.textContent=Watering(result)
+        
+
     }
     else
     {
-        
         LastVille=JSON.parse(localStorage.getItem("LastVille"))
         pay.textContent=LastVille.ville
         temp.textContent=LastVille.temperature
         vent.textContent=LastVille.vent
         Précipitations.textContent=LastVille.precipitation
+
+        messageConseil.textContent=Watering(LastVille)
+        
     }
    
     
-    
+function Watering(data)
+{
+    let conseil=""
+        if ( data.precipitation > 0) {
+           conseil = "Risque de pluie : réduire l'arrosage extérieur.";
+        }
+        else if (data.temperature >= 35) {
+            conseil = "Forte chaleur : surveiller l'hydratation.";
+        }
+        else if (data.temperature <= 5) {
+            conseil = "Température basse : protéger les plantes du froid.";
+        }
+        else if (data.vent >= 30) {
+            conseil = "Vent fort : protéger les plantes fragiles.";
+        }
+        else {
+            conseil = "Conditions favorables : continuer l'entretien habituel.";
+        }
+   return conseil
+}   
 
    
         
@@ -65,6 +90,7 @@ btnSearchVille.addEventListener("click",async ()=>{
                 vent.textContent=result.vent
                 Précipitations.textContent=result.precipitation
                 message.textContent=""
+                messageConseil.textContent=Watering(result)
             }
         }
         

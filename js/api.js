@@ -41,7 +41,7 @@ export async function  chercherMeteo(pay)
     try
     {
       
-    const response= await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(pay)}&count=1&language=fr&format=json&countryCode=MA`)
+    const response= await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(pay)}&count=1&language=fr&format=json`)
     const data= await response.json()
     message.classList.remove('error')
     message.textContent="Rachercher..." 
