@@ -1,6 +1,7 @@
 # 🌿 FloraDesk
 
-&#x20;       **FloraDesk 🌱 – Gestion simple et rapide de votre inventaire.**
+&#x20;      **FloraDesk 🌱 – Gestion simple et rapide de votre inventaire.**
+
 <img src="images/screenInterface.png"/>
 
 
@@ -10,7 +11,7 @@
 FloraDesk est une application web qui permet de gérer facilement l'inventaire d'une pépinière. Elle aide à organiser les plantes, suivre les stocks et consulter la météo selon la ville choisie.
 
 ## ✨ Fonctionnalités
-```html
+
 - Afficher la liste des plantes depuis un fichier JSON.
 - Ajouter, modifier et supprimer une plante.
 - Afficher une alerte lorsque le stock est inférieur ou égal à 5.
@@ -24,9 +25,9 @@ FloraDesk est une application web qui permet de gérer facilement l'inventaire d
 - Consulter la météo selon la ville choisie.
 - Afficher des conseils d'entretien selon la météo.
 - Sauvegarder les données avec LocalStorage.
-  
-📁 Structure du projet
 
+## 📁 Structure du projet
+```html
 FloraDesk/
 │
 ├── data/
