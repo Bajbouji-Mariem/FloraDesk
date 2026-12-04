@@ -45,7 +45,7 @@ export function Ajouter(form,plants)
               sauvegarder(plants)
               AfficherCard(plants)
               ActualiserStatistiques(plants)
-              pagination(plants,1,10)
+              pagination(plants,1,8)
               messageError.textContent="plante bien Ajouter"
               messageError.classList.remove("error")
               messageError.classList.add("valid")
@@ -110,7 +110,7 @@ export function ActualiserStatistiques(plants)
     let ExpositionAjouter=document.getElementById("exposition")
     let CategoryModifier=document.getElementById("categorieModifier")
     let ExpositionModifier=document.getElementById("expositionModifier")
-    
+    let categoriTri=document.getElementById("catégorieFlt")
     let categorie=new Set()
     plants.forEach(plant => {
         if(plant.category)
@@ -124,11 +124,18 @@ export function ActualiserStatistiques(plants)
         option.textContent=cat
         CategoryAjouter.append(option)
     })
+    
      categorie.forEach(cat=>{
         let option=document.createElement("option")
         option.value=cat
         option.textContent=cat
         CategoryModifier.append(option)
+    })
+     categorie.forEach(cat=>{
+        let option=document.createElement("option")
+        option.value=cat
+        option.textContent=cat
+        categoriTri.append(option)
     })
      let exposition=new Set()
     plants.forEach(plant => {
@@ -183,7 +190,7 @@ export function SupprimerPlante(plants)
             sauvegarder(plants)
             AfficherCard(plants)
             ActualiserStatistiques(plants)
-            pagination(plants,1,10)
+            pagination(plants,1,8)
         }
     })
 }

@@ -49,6 +49,6 @@ export function RechercherFilter(plants)
          
     }
 
-    pagination(result,1,10)
+    pagination(result,1,8)
 }
 

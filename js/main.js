@@ -6,27 +6,72 @@ import { RechercherFilter } from "./Recherche.js";
 import { AfficherCard } from "./ui.js";
 
 // meteo par ville
+
     let pay=document.getElementById("pay");
     let temp=document.getElementById("temp")
     let vent=document.getElementById("vent")
-    let LastVille=JSON.parse(localStorage.getItem("LastVille"))
-       pay.textContent=LastVille.ville
+    let test=localStorage.getItem("LastVille")
+    
+    let LastVille={}
+    if(test===null)
+    {
+        
+        let result=await chercherMeteo("safi")
+        
+        localStorage.setItem("LastVille",JSON.stringify(result))
+        LastVille=JSON.parse(localStorage.getItem("LastVille"))
+        pay.textContent=LastVille.ville
         temp.textContent=LastVille.temperature
         vent.textContent=LastVille.vent
         Précipitations.textContent=LastVille.precipitation
+    }
+    else
+    {
+        
+        LastVille=JSON.parse(localStorage.getItem("LastVille"))
+        pay.textContent=LastVille.ville
+        temp.textContent=LastVille.temperature
+        vent.textContent=LastVille.vent
+        Précipitations.textContent=LastVille.precipitation
+    }
+   
+    
+    
+
+   
+        
 const btnSearchVille=document.getElementById("btnSearch")
 btnSearchVille.addEventListener("click",async ()=>{
-    let ville=document.getElementById("paysSearch").value.toLowerCase().trim();  
-    let result= await chercherMeteo(ville)
-    localStorage.setItem("LastVille",JSON.stringify(result) || [])
-    let Précipitations=document.getElementById("Précipitations")
-    if(result && result!=="")
-    {
-        pay.textContent=result.ville
-        temp.textContent=result.temperature
-        vent.textContent=result.vent
-        Précipitations.textContent=result.precipitation
-    }
+   
+        let ville=document.getElementById("paysSearch").value.toLowerCase().trim(); 
+         let message=document.querySelector(".messageMeteo") 
+        if(ville==="")
+        {
+            message.textContent="«Entrer une ville»"
+            message.classList.add("error")
+        }
+        else
+        {
+          
+
+           let result= await chercherMeteo(ville)
+        
+            let Précipitations=document.getElementById("Précipitations")
+            if(result && result!=="")
+            {
+                localStorage.setItem("LastVille",JSON.stringify(result) || [])
+                pay.textContent=result.ville
+                temp.textContent=result.temperature
+                vent.textContent=result.vent
+                Précipitations.textContent=result.precipitation
+                message.textContent=""
+            }
+        }
+        
+        
+       
+    
+    
 })
 
 // afficher les donnes
@@ -43,7 +88,7 @@ ActualiserStatistiques(plants)
 
 
 //afficher les plantes dans grid 
-pagination(plants,1,10)
+pagination(plants,1,8)
 
 // Ajouter une plante
 let formAjouter=document.querySelector(".FormAjouter")
